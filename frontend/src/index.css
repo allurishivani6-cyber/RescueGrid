@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-navy-950 text-slate-100 font-sans antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-navy-950;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-700/80 rounded-full hover:bg-slate-600;
+  }
+}
+
+@layer components {
+  .command-card {
+    @apply rounded-xl border border-slate-800/80 bg-navy-900/90 shadow-lg shadow-black/20;
+  }
+
+  .glass-panel {
+    @apply rounded-xl border border-cyan-500/20 bg-navy-900/75 backdrop-blur-md shadow-lg shadow-black/30;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-slate-700/80 bg-navy-950/90 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500/50 transition-colors;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-600 px-4 py-2 text-sm font-medium text-white hover:bg-cyan-500 active:bg-cyan-700 disabled:opacity-50 disabled:pointer-events-none transition-colors;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-700 bg-navy-800 px-4 py-2 text-sm font-medium text-slate-200 hover:bg-navy-700 hover:border-slate-600 disabled:opacity-50 disabled:pointer-events-none transition-colors;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-rose-500/40 bg-rose-500/15 px-4 py-2 text-sm font-medium text-rose-300 hover:bg-rose-500/25 disabled:opacity-50 disabled:pointer-events-none transition-colors;
+  }
+}
+
+/* Leaflet dark command theme tweaks */
+.leaflet-container {
+  background: #050b18;
+  font-family: inherit;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #0a1428;
+  color: #f1f5f9;
+  border: 1px solid #1e345d;
+}
