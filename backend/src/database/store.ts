@@ -663,9 +663,10 @@ export const db = {
     input: Omit<InventoryItem, 'id' | 'reserved_quantity' | 'updated_at'>
   ): Promise<InventoryItem> {
     if (env.supabaseConfigured && supabaseAdmin) {
+      const { supplier_name: _sn, warehouse_name: _wn, ...dbRow } = input;
       const { data, error } = await supabaseAdmin
         .from('inventory_items')
-        .insert({ ...input, reserved_quantity: 0 })
+        .insert({ ...dbRow, reserved_quantity: 0 })
         .select()
         .single();
       if (error) throw error;
@@ -891,7 +892,7 @@ export const db = {
     if (env.supabaseConfigured && supabaseAdmin) {
       let q = supabaseAdmin
         .from('deliveries')
-        .select('*, items:delivery_items(*), suppliers(name), vehicles(vehicle_code)')
+        .select('*, items:delivery_items(*), suppliers(name), vehicles!deliveries_vehicle_id_fkey(vehicle_code)')
         .order('created_at', { ascending: false });
       if (scope === 'live') q = q.eq('is_simulated', false);
       if (scope === 'simulation') q = q.eq('is_simulated', true);
@@ -918,7 +919,7 @@ export const db = {
     }
   ): Promise<Delivery> {
     if (env.supabaseConfigured && supabaseAdmin) {
-      const { items, ...deliveryRow } = input;
+      const { items, supplier_name: _sn, vehicle_code: _vc, ...deliveryRow } = input;
       const { data: created, error } = await supabaseAdmin
         .from('deliveries')
         .insert(deliveryRow)
@@ -933,7 +934,12 @@ export const db = {
         .select();
       if (itemErr) throw itemErr;
 
-      return { ...(created as Delivery), items: insertedItems as Delivery['items'] };
+      return {
+        ...(created as Delivery),
+        supplier_name: _sn,
+        vehicle_code: _vc,
+        items: insertedItems as Delivery['items'],
+      };
     }
 
     const ts = nowIso();

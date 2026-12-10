@@ -31,10 +31,13 @@ export async function generateStructuredAgentJson<T>(options: {
   }
 
   const timeoutMs = options.timeoutMs ?? 9000;
+  const schemaTemplate = options.fallback();
   try {
     const callPromise = ai.models.generateContent({
       model: env.GEMINI_MODEL,
-      contents: options.prompt,
+      contents: `Return ONLY a valid JSON object using the exact keys and value types shown in this schema template (never rename keys; keep verified numeric facts accurate):\n${JSON.stringify(
+        schemaTemplate
+      )}\n\nOperational Input:\n${options.prompt}`,
       config: {
         systemInstruction: options.systemInstruction,
         responseMimeType: 'application/json',

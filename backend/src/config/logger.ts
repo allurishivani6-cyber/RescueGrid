@@ -11,7 +11,11 @@ export const logger = {
   },
   error(message: string, err?: unknown) {
     const safeError =
-      err instanceof Error ? { name: err.name, message: err.message } : { detail: String(err) };
+      err instanceof Error
+        ? { name: err.name, message: err.message }
+        : err && typeof err === 'object'
+        ? err
+        : { detail: String(err) };
     console.error(
       JSON.stringify({ level: 'error', ts: new Date().toISOString(), message, error: safeError })
     );
